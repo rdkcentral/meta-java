@@ -40,11 +40,11 @@ def java_package_name(d):
 
 JPN ?= "${@java_package_name(d)}"
 
-DEPENDS:prepend = "virtual/javac-native fastjar-native "
+DEPENDS_prepend = "virtual/javac-native fastjar-native "
 
 PACKAGES += "${JPN}"
 
-FILES:${JPN} = "${datadir_java}"
+FILES_${JPN} = "${datadir_java}"
 
 # File name of the libraries' main Jar file
 JARFILENAME = "${BP}.jar"
@@ -54,15 +54,15 @@ ALTJARFILENAMES = "${BPN}.jar"
 
 # Java "source" distributions often contain precompiled things
 # we want to delete first.
-do_deletebinaries() {
+do_removebinaries() {
   find ${WORKDIR} ! -path "${RECIPE_SYSROOT}/*" ! -path "${RECIPE_SYSROOT_NATIVE}/*" \
                   -name "*.jar" -exec rm {} \;
   find ${WORKDIR} ! -path "${RECIPE_SYSROOT}/*" ! -path "${RECIPE_SYSROOT_NATIVE}/*" \
                   -name "*.class" -exec rm {} \;
 }
 
-addtask deletebinaries after do_unpack before do_patch
+addtask removebinaries after do_unpack before do_patch
 
-do_install:append() {
+do_install_append() {
   oe_jarinstall ${JARFILENAME} ${ALTJARFILENAMES}
 }

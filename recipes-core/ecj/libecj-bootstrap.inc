@@ -9,7 +9,7 @@ DEPENDS = "classpath-initial-native fastjar-native jikes-initial-native virtual/
 
 INC_PR = "r5"
 
-inherit java native
+inherit native java
 
 S = "${WORKDIR}"
 
@@ -54,7 +54,6 @@ do_compile() {
 
   fastjar -c -C build . -f ${JAR}
 }
-do_compile[vardepsexclude] += "BB_NUMBER_THREADS"
 
 do_install() {
   oe_jarinstall ${JAR} ecj-bootstrap.jar

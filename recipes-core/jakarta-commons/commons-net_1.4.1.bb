@@ -11,8 +11,8 @@ S = "${WORKDIR}/${BP}"
 
 DEPENDS += "oro"
 
-RDEPENDS:${PN} = "liboro-java"
-RDEPENDS:${PN}:class-native = ""
+RDEPENDS_${PN} = "liboro-java"
+RDEPENDS_${PN}_class-native = ""
 
 CP = "oro"
 
