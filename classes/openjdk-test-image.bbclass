@@ -1,5 +1,5 @@
 DESCRIPTION = "An image for OpenJDK testing purposes"
 
-TEST_SUITES:append = " javac"
+TEST_SUITES_append = " javac"
 
 inherit openjre-test-image

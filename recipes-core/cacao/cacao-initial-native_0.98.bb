@@ -6,7 +6,7 @@ SECTION  = "interpreters"
 
 PROVIDES = "virtual/java-initial-native"
 
-inherit autotools-brokensep native
+inherit native autotools-brokensep
 
 DEPENDS = "zlib-native libtool-native fastjar-native classpath-initial-native jikes-initial-native"
 
@@ -35,7 +35,7 @@ export JAVAC="jikes-initial"
 # enforces the usage of fastjar
 export JAR="fastjar"
 
-do_configure:append() {
+do_configure_append() {
   # Fix the executable name in the wrapper script.
   sed -i -e "s|exec cacao \\$|exec cacao-initial \\$|" src/scripts/java.in
 }
